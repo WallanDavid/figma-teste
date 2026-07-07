@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-header: #7695ec;
+  --color-danger: #ff5151;
+  --color-danger-hover: #e04545;
+  --color-muted: #777777;
+  --color-page: #dddddd;
+  --color-border: #cccccc;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply m-0 min-w-80 bg-page font-sans text-black antialiased;
+  }
+
+  #root {
+    @apply min-h-screen w-full;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-border bg-white p-4;
+  }
+
+  .input-field {
+    @apply mb-2 w-full rounded-lg border border-border bg-white p-2 text-black;
+  }
+
+  .textarea-field {
+    @apply mb-4 min-h-[74px] w-full resize-y rounded-lg border border-border bg-white p-2 text-black;
+  }
+
+  .btn-primary {
+    @apply rounded-lg border-0 bg-header px-6 py-2 font-bold text-white transition-colors hover:bg-header/90 disabled:cursor-not-allowed disabled:bg-border disabled:text-white;
+  }
+
+  .btn-secondary {
+    @apply rounded-lg border border-border bg-transparent px-6 py-2 font-bold text-black transition-colors hover:bg-gray-100;
+  }
+
+  .btn-danger {
+    @apply rounded-lg border-0 bg-danger px-6 py-2 font-bold text-white transition-colors hover:bg-danger-hover disabled:cursor-not-allowed disabled:opacity-70;
+  }
+}
